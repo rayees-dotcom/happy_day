@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 800" role="img" aria-label="Two-tier pastel lavender fairy princess 18th birthday cake for Rizaabiii with golden crown topper">
+  <defs>
+    <linearGradient id="stand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#efe4fb"/><stop offset="1" stop-color="#c9b0e4"/></linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="0.18" y2="1"><stop offset="0" stop-color="#fdf8ff"/><stop offset="0.22" stop-color="#ece0fa"/><stop offset="0.62" stop-color="#d5bdf0"/><stop offset="1" stop-color="#b99ad9"/></linearGradient>
+    <linearGradient id="upper" x1="0" y1="0" x2="0.18" y2="1"><stop offset="0" stop-color="#fffaff"/><stop offset="0.28" stop-color="#efe3fb"/><stop offset="0.72" stop-color="#d8c0f0"/><stop offset="1" stop-color="#bfa3dc"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#b98d43"/><stop offset="0.25" stop-color="#ffe7a8"/><stop offset="0.55" stop-color="#e5c98b"/><stop offset="0.8" stop-color="#fff0c4"/><stop offset="1" stop-color="#b98d43"/></linearGradient>
+    <linearGradient id="num" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#fbf4ff"/><stop offset="0.4" stop-color="#dcc7f2"/><stop offset="0.75" stop-color="#bda0df"/><stop offset="1" stop-color="#9d7dc6"/></linearGradient>
+    <linearGradient id="rose" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e9ff"/><stop offset="0.5" stop-color="#d6bdf0"/><stop offset="1" stop-color="#b294d6"/></linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#f0e2ff"/><stop offset="0.5" stop-color="#cdb0ec"/><stop offset="1" stop-color="#a988d2"/></linearGradient>
+    <radialGradient id="sheen" cx="0.3" cy="0.12" r="0.85"><stop offset="0" stop-color="#ffffff" stop-opacity="0.6"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#fff6cf" stop-opacity="0.95"/><stop offset="1" stop-color="#fff6cf" stop-opacity="0"/></radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="goldglow"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#e5c98b" flood-opacity="0.8"/></filter>
+  </defs>
+
+  <!-- soft studio shadow -->
+  <ellipse cx="350" cy="742" rx="235" ry="24" fill="#150d2a" opacity="0.5" filter="url(#blur)"/>
+  <ellipse cx="350" cy="700" rx="230" ry="38" fill="#fff7ff" opacity="0.22" filter="url(#blur)"/>
+
+  <!-- cake stand -->
+  <rect x="340" y="670" width="20" height="58" rx="5" fill="url(#stand)"/>
+  <ellipse cx="350" cy="730" rx="100" ry="17" fill="url(#stand)"/>
+  <ellipse cx="350" cy="670" rx="252" ry="34" fill="url(#stand)"/>
+  <ellipse cx="350" cy="670" rx="252" ry="34" fill="url(#sheen)"/>
+  <ellipse cx="350" cy="670" rx="252" ry="34" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+
+  <!-- ============ BASE TIER ============ -->
+  <rect x="112" y="470" width="476" height="202" rx="26" fill="url(#base)"/>
+  <rect x="112" y="470" width="476" height="202" rx="26" fill="url(#sheen)"/>
+  <ellipse cx="350" cy="470" rx="238" ry="40" fill="#f8efff"/>
+  <path d="M114 472 Q133 496 152 474 Q171 500 190 476 Q209 502 228 477 Q247 503 266 479 Q285 505 304 480 Q323 506 342 481 Q361 506 380 480 Q399 504 418 478 Q437 502 456 477 Q475 500 494 475 Q513 496 586 472 L586 496 L114 496 Z" fill="#fdf7ff" opacity="0.95"/>
+  <rect x="112" y="656" width="476" height="6" rx="3" fill="url(#gold)" opacity="0.9"/>
+  <path d="M130 640 Q350 668 570 640" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
+
+  <!-- pearls along base top -->
+  <g fill="#fffdff" stroke="#d9c4ec" stroke-width="0.8">
+    <circle cx="140" cy="484" r="6"/><circle cx="180" cy="494" r="6"/><circle cx="222" cy="500" r="6"/><circle cx="264" cy="504" r="6"/><circle cx="306" cy="506" r="6"/><circle cx="350" cy="507" r="6"/><circle cx="394" cy="506" r="6"/><circle cx="436" cy="504" r="6"/><circle cx="478" cy="500" r="6"/><circle cx="520" cy="494" r="6"/><circle cx="560" cy="484" r="6"/>
+  </g>
+  <!-- gold spheres -->
+  <g fill="url(#gold)" stroke="#a97f3f" stroke-width="0.7">
+    <circle cx="158" cy="628" r="9"/><circle cx="206" cy="646" r="7"/><circle cx="494" cy="646" r="7"/><circle cx="542" cy="628" r="9"/>
+  </g>
+
+  <!-- bottom front number 18 -->
+  <g>
+    <text x="350" y="612" text-anchor="middle" font-family="Georgia, serif" font-size="118" font-weight="bold" fill="url(#num)" stroke="url(#gold)" stroke-width="3" paint-order="stroke" filter="url(#goldglow)">18</text>
+    <text x="350" y="612" text-anchor="middle" font-family="Georgia, serif" font-size="118" font-weight="bold" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1">18</text>
+  </g>
+
+  <!-- lavender roses bottom left -->
+  <g transform="translate(126 606)">
+    <g fill="url(#rose)" stroke="#b294d6" stroke-width="1">
+      <circle cx="0" cy="0" r="34"/><circle cx="6" cy="-4" r="25"/><circle cx="12" cy="-8" r="16"/><circle cx="16" cy="-11" r="8"/>
+    </g>
+    <path d="M-30 6 Q-2 -20 24 -2 M-24 -10 Q0 -30 20 -14 M-16 18 Q6 0 28 12" fill="none" stroke="#e7d7f8" stroke-width="2"/>
+  </g>
+  <g transform="translate(178 636) scale(0.72)">
+    <g fill="url(#rose)" stroke="#b294d6" stroke-width="1"><circle cx="0" cy="0" r="34"/><circle cx="6" cy="-4" r="25"/><circle cx="12" cy="-8" r="16"/><circle cx="16" cy="-11" r="8"/></g>
+    <path d="M-30 6 Q-2 -20 24 -2 M-24 -10 Q0 -30 20 -14" fill="none" stroke="#e7d7f8" stroke-width="2"/>
+  </g>
+  <!-- lavender roses bottom right -->
+  <g transform="translate(574 606) scale(-1 1)">
+    <g fill="url(#rose)" stroke="#b294d6" stroke-width="1"><circle cx="0" cy="0" r="34"/><circle cx="6" cy="-4" r="25"/><circle cx="12" cy="-8" r="16"/><circle cx="16" cy="-11" r="8"/></g>
+    <path d="M-30 6 Q-2 -20 24 -2 M-24 -10 Q0 -30 20 -14 M-16 18 Q6 0 28 12" fill="none" stroke="#e7d7f8" stroke-width="2"/>
+  </g>
+  <g transform="translate(522 636) scale(-0.72 0.72)">
+    <g fill="url(#rose)" stroke="#b294d6" stroke-width="1"><circle cx="0" cy="0" r="34"/><circle cx="6" cy="-4" r="25"/><circle cx="12" cy="-8" r="16"/><circle cx="16" cy="-11" r="8"/></g>
+    <path d="M-30 6 Q-2 -20 24 -2 M-24 -10 Q0 -30 20 -14" fill="none" stroke="#e7d7f8" stroke-width="2"/>
+  </g>
+
+  <!-- macarons -->
+  <g transform="translate(238 654)"><ellipse cx="0" cy="0" rx="22" ry="11" fill="#c9b0e8"/><rect x="-22" y="-4" width="44" height="8" rx="4" fill="#f4e9ff"/><ellipse cx="0" cy="-9" rx="22" ry="11" fill="#d8c2f0"/></g>
+  <g transform="translate(462 654)"><ellipse cx="0" cy="0" rx="22" ry="11" fill="#c9b0e8"/><rect x="-22" y="-4" width="44" height="8" rx="4" fill="#f4e9ff"/><ellipse cx="0" cy="-9" rx="22" ry="11" fill="#d8c2f0"/></g>
+
+  <!-- miniature purple flowers + edible glitter -->
+  <g fill="#b99ad9" opacity="0.95">
+    <g transform="translate(206 552)"><circle cx="0" cy="-9" r="6"/><circle cx="9" cy="-3" r="6"/><circle cx="5" cy="8" r="6"/><circle cx="-6" cy="8" r="6"/><circle cx="-10" cy="-3" r="6"/><circle cx="0" cy="0" r="4" fill="#e5c98b"/></g>
+    <g transform="translate(494 552)"><circle cx="0" cy="-9" r="6"/><circle cx="9" cy="-3" r="6"/><circle cx="5" cy="8" r="6"/><circle cx="-6" cy="8" r="6"/><circle cx="-10" cy="-3" r="6"/><circle cx="0" cy="0" r="4" fill="#e5c98b"/></g>
+  </g>
+  <g fill="#fff6cf" opacity="0.9">
+    <circle cx="168" cy="520" r="2.4"/><circle cx="540" cy="528" r="2.4"/><circle cx="252" cy="590" r="2"/><circle cx="448" cy="590" r="2"/><circle cx="300" cy="644" r="2"/><circle cx="400" cy="644" r="2"/><circle cx="132" cy="556" r="2"/><circle cx="568" cy="556" r="2"/>
+  </g>
+
+  <!-- ============ UPPER TIER ============ -->
+  <rect x="200" y="300" width="300" height="172" rx="22" fill="url(#upper)"/>
+  <rect x="200" y="300" width="300" height="172" rx="22" fill="url(#sheen)"/>
+  <ellipse cx="350" cy="300" rx="150" ry="30" fill="#f8f0ff"/>
+  <path d="M202 302 Q216 322 230 304 Q244 326 258 306 Q272 328 286 308 Q300 330 314 309 Q328 330 342 309 Q356 330 370 308 Q384 328 398 306 Q412 322 498 302 L498 324 L202 324 Z" fill="#fdf8ff" opacity="0.96"/>
+  <rect x="200" y="458" width="300" height="5" rx="2.5" fill="url(#gold)" opacity="0.9"/>
+  <g fill="#fffdff" stroke="#d9c4ec" stroke-width="0.8">
+    <circle cx="220" cy="312" r="5"/><circle cx="254" cy="322" r="5"/><circle cx="288" cy="327" r="5"/><circle cx="322" cy="329" r="5"/><circle cx="356" cy="329" r="5"/><circle cx="390" cy="327" r="5"/><circle cx="424" cy="322" r="5"/><circle cx="458" cy="312" r="5"/>
+  </g>
+
+  <!-- name on upper tier -->
+  <text x="350" y="408" text-anchor="middle" font-family="'Dancing Script', 'Brush Script MT', cursive" font-size="58" fill="url(#gold)" stroke="#8a6a35" stroke-width="0.6" paint-order="stroke" filter="url(#goldglow)">Rizaabiii</text>
+  <path d="M290 422 Q350 434 410 422" fill="none" stroke="url(#gold)" stroke-width="1.5" opacity="0.8"/>
+  <path d="M350 430 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3 Z" fill="url(#gold)"/>
+
+  <!-- small roses on upper tier -->
+  <g transform="translate(232 438) scale(0.55)"><g fill="url(#rose)" stroke="#b294d6"><circle cx="0" cy="0" r="30"/><circle cx="6" cy="-4" r="21"/><circle cx="12" cy="-8" r="13"/></g></g>
+  <g transform="translate(468 438) scale(-0.55 0.55)"><g fill="url(#rose)" stroke="#b294d6"><circle cx="0" cy="0" r="30"/><circle cx="6" cy="-4" r="21"/><circle cx="12" cy="-8" r="13"/></g></g>
+
+  <!-- ============ FAIRY PRINCESS ============ -->
+  <g transform="translate(500 268)">
+    <!-- butterfly wings -->
+    <g fill="#e5d4fa" stroke="#b99ad9" stroke-width="1.4" opacity="0.95">
+      <path d="M-10 -28 Q-62 -70 -58 -18 Q-56 -2 -14 -12 Z"/>
+      <path d="M10 -28 Q62 -70 58 -18 Q56 -2 14 -12 Z"/>
+      <path d="M-10 -12 Q-48 -34 -42 2 Q-38 16 -12 2 Z"/>
+      <path d="M10 -12 Q48 -34 42 2 Q38 16 12 2 Z"/>
+    </g>
+    <g fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.8">
+      <path d="M-12 -24 Q-46 -52 -48 -20"/><path d="M12 -24 Q46 -52 48 -20"/>
+    </g>
+    <!-- body / dress -->
+    <path d="M-20 30 Q-26 4 0 2 Q26 4 20 30 Q0 40 -20 30 Z" fill="url(#dress)" stroke="#a988d2" stroke-width="1.2"/>
+    <path d="M-20 30 Q0 22 20 30 Q0 40 -20 30 Z" fill="#f3e8ff" opacity="0.75"/>
+    <!-- arms and face -->
+    <path d="M-18 8 Q-30 18 -22 26 M18 8 Q30 18 22 26" fill="none" stroke="#f6d9c8" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-22" rx="22" ry="25" fill="#ffe9dc"/>
+    <path d="M-22 -26 Q-24 -56 0 -56 Q24 -56 22 -26 Q14 -42 0 -42 Q-14 -42 -22 -26 Z" fill="#5b4356"/>
+    <path d="M-22 -28 Q-34 -12 -28 8 Q-22 -6 -18 -20 Z" fill="#5b4356"/>
+    <path d="M22 -28 Q34 -12 28 8 Q22 -6 18 -20 Z" fill="#5b4356"/>
+    <circle cx="-8" cy="-24" r="2.6" fill="#392b4a"/><circle cx="8" cy="-24" r="2.6" fill="#392b4a"/>
+    <path d="M-5 -12 Q0 -8 5 -12" fill="none" stroke="#cf6a88" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="-15" cy="-16" r="4" fill="#f5b7cd" opacity="0.7"/><circle cx="15" cy="-16" r="4" fill="#f5b7cd" opacity="0.7"/>
+    <!-- lavender hair bow -->
+    <g transform="translate(18 -48)">
+      <path d="M0 0 Q-20 -16 -20 0 Q-20 14 0 2 Z" fill="#c7a9f2" stroke="#a988d2"/>
+      <path d="M0 0 Q20 -16 20 0 Q20 14 0 2 Z" fill="#c7a9f2" stroke="#a988d2"/>
+      <circle cx="0" cy="1" r="5" fill="url(#gold)"/>
+    </g>
+  </g>
+
+  <!-- tiny glitter on top surface -->
+  <g fill="#fff8d8" opacity="0.95">
+    <circle cx="230" cy="290" r="2"/><circle cx="270" cy="282" r="2"/><circle cx="430" cy="282" r="2"/><circle cx="470" cy="290" r="2"/><circle cx="350" cy="294" r="2"/>
+  </g>
+</svg>

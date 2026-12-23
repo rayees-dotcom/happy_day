@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#171329" />
+  <title>Rizaabiii's World — Chapter 18</title>
+  <meta name="description" content="A little fantasy world made for Rizaabiii's 18th birthday." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ============ Ambient effects layer ============ -->
+  <div class="sky" id="sky" aria-hidden="true">
+    <div class="sky-gradient"></div>
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="stars-layer" id="starsLayer"></div>
+    <div class="moon" id="moon"><span class="moon-glow"></span></div>
+    <canvas id="particlesCanvas"></canvas>
+  </div>
+
+  <!-- ============ Floating controls ============ -->
+  <div class="top-controls" id="topControls" hidden>
+    <button class="icon-btn" id="mapBtn" aria-label="Return to the world map" title="World map">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>
+      <span class="icon-label">Map</span>
+    </button>
+    <button class="icon-btn" id="musicBtn" aria-label="Toggle birthday soundtrack" aria-pressed="false" title="Music">
+      <svg class="music-on-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <svg class="music-off-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
+      <span class="icon-label">Music</span>
+    </button>
+    <div class="volume-wrap" id="volumeWrap" hidden>
+      <input type="range" id="volume" min="0" max="1" step="0.01" value="0.5" aria-label="Music volume" />
+    </div>
+  </div>
+
+  <!-- ============ Toast / message card ============ -->
+  <div class="modal-overlay" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close message">&times;</button>
+      <div class="modal-seal" id="modalSeal" aria-hidden="true">✦</div>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <div class="modal-body" id="modalBody"></div>
+      <button class="btn btn-soft modal-ok" id="modalOk">Continue</button>
+    </div>
+  </div>
+
+  <!-- ============ Screens ============ -->
+
+  <!-- 1. INTRO / PORTAL -->
+  <section class="screen active" id="screen-intro" aria-label="Invitation">
+    <div class="intro-scene">
+      <div class="castle" aria-hidden="true">
+        <div class="castle-tower t1"></div><div class="castle-tower t2"></div>
+        <div class="castle-body"></div><div class="castle-spire"></div>
+      </div>
+      <p class="eyebrow" id="introEyebrow">A little world has been waiting for you...</p>
+      <h1 class="display-title shimmer" id="introTitle">Rizaabiii</h1>
+      <p class="subtitle" id="introSubtitle">An invitation to a world made just for you.</p>
+
+      <button class="portal" id="portal" aria-label="Open your world">
+        <span class="portal-ring"></span>
+        <span class="portal-door left"></span>
+        <span class="portal-door right"></span>
+        <span class="portal-core">✦</span>
+      </button>
+
+      <button class="btn btn-primary" id="openBtn">Open your world <span aria-hidden="true">→</span></button>
+      <p class="hint" id="portalHint">tap the glowing gate</p>
+    </div>
+  </section>
+
+  <!-- 2. WORLD MAP -->
+  <section class="screen" id="screen-map" aria-label="World map">
+    <div class="screen-inner">
+      <header class="section-head center">
+        <p class="eyebrow">Chapter 18</p>
+        <h2 class="display-title">Rizaabiii's World</h2>
+        <p class="lead">Choose a place to wander. Every corner holds something made for you.</p>
+      </header>
+
+      <nav class="map-grid" aria-label="Destinations">
+        <button class="map-card" data-dest="sanctuary">
+          <span class="map-icon">🕰️</span>
+          <span class="map-name">The Birthday Sanctuary</span>
+          <span class="map-desc">Countdown &amp; the start of Chapter 18</span>
+          <span class="map-status" data-status="sanctuary">New</span>
+        </button>
+        <button class="map-card" data-dest="garden">
+          <span class="map-icon">🌸</span>
+          <span class="map-name">The Enchanted Garden</span>
+          <span class="map-desc">Hidden messages among glowing flowers</span>
+          <span class="map-status" data-status="garden">New</span>
+        </button>
+        <button class="map-card" data-dest="palace">
+          <span class="map-icon">🎂</span>
+          <span class="map-name">The Birthday Palace</span>
+          <span class="map-desc">Make a wish and blow out the candles</span>
+          <span class="map-status" data-status="palace">New</span>
+        </button>
+        <button class="map-card" data-dest="gifts">
+          <span class="map-icon">🎁</span>
+          <span class="map-name">The Gift Universe</span>
+          <span class="map-desc">Wrapped surprises made of words</span>
+          <span class="map-status" data-status="gifts">New</span>
+        </button>
+        <button class="map-card" data-dest="planet">
+          <span class="map-icon">🪐</span>
+          <span class="map-name">The Playful Planet</span>
+          <span class="map-desc">Little games, big smiles</span>
+          <span class="map-status" data-status="planet">New</span>
+        </button>
+        <button class="map-card" data-dest="photos">
+          <span class="map-icon">📸</span>
+          <span class="map-name">The Polaroid Chain</span>
+          <span class="map-desc">Little moments, hanging in the stars</span>
+          <span class="map-status" data-status="photos">New</span>
+        </button>
+        <button class="map-card map-card-final" data-dest="wishes">
+          <span class="map-icon">✨</span>
+          <span class="map-name">The Universe of Wishes</span>
+          <span class="map-desc">Eighteen stars, eighteen wishes</span>
+          <span class="map-status" data-status="wishes">New</span>
+        </button>
+      </nav>
+
+      <button class="final-path" data-dest="capsule">
+        <span class="final-path-icon">🔮</span>
+        <span><strong>The Time Capsule</strong><small>The final secret, when you're ready</small></span>
+        <span class="map-status" data-status="capsule">Locked</span>
+      </button>
+
+      <p class="map-footnote">You can come back here any time using the <strong>Map</strong> button above.</p>
+    </div>
+  </section>
+
+  <!-- 3. SANCTUARY -->
+  <section class="screen" id="screen-sanctuary" aria-label="Birthday sanctuary">
+    <div class="screen-inner narrow">
+      <div class="floating-island" aria-hidden="true"><div class="island-castle"></div></div>
+      <header class="section-head center">
+        <p class="eyebrow">The Birthday Sanctuary</p>
+        <h2 class="display-title" id="sanctuaryHeading">A new chapter is almost here...</h2>
+      </header>
+      <div class="countdown" id="countdown" role="timer" aria-live="polite">
+        <div class="time-box"><span class="time-num" id="cdDays">--</span><span class="time-label">Days</span></div>
+        <span class="time-sep">:</span>
+        <div class="time-box"><span class="time-num" id="cdHours">--</span><span class="time-label">Hours</span></div>
+        <span class="time-sep">:</span>
+        <div class="time-box"><span class="time-num" id="cdMinutes">--</span><span class="time-label">Minutes</span></div>
+        <span class="time-sep">:</span>
+        <div class="time-box"><span class="time-num" id="cdSeconds">--</span><span class="time-label">Seconds</span></div>
+      </div>
+      <p class="today-message" id="todayMessage" hidden></p>
+      <p class="chapter-line" id="chapterLine">The 18th chapter begins.</p>
+      <div class="card soft-card center-text">
+        <p class="script-note">A little note for you</p>
+        <p>Some chapters arrive with fireworks. This one arrived with a whole world, built just to say one thing: you are so loved.</p>
+      </div>
+      <button class="btn btn-soft back-map">Back to the map</button>
+    </div>
+  </section>
+
+  <!-- 4. GARDEN -->
+  <section class="screen" id="screen-garden" aria-label="Enchanted garden">
+    <div class="screen-inner">
+      <header class="section-head center">
+        <p class="eyebrow">The Enchanted Garden</p>
+        <h2 class="display-title">Messages hidden in bloom</h2>
+        <p class="lead">Tap the flowers, butterflies, fireflies, stones and envelopes. Each one has a little something for you.</p>
+      </header>
+      <p class="progress-line">Messages found: <strong id="gardenCount">0</strong> / <span id="gardenTotal">12</span></p>
+      <div class="garden-scene" id="gardenScene" aria-label="Interactive garden"></div>
+      <div class="wishing-tree" id="wishingTree" hidden>
+        <div class="tree-crown">🌳</div>
+        <p class="script-note">The wishing tree glows...</p>
+        <p id="gardenCompletionText"></p>
+      </div>
+      <button class="btn btn-soft back-map">Back to the map</button>
+    </div>
+  </section>
+
+  <!-- 5. PALACE / CAKE -->
+  <section class="screen" id="screen-palace" aria-label="Birthday palace">
+    <div class="screen-inner narrow">
+      <div class="chandelier" aria-hidden="true">✧ ── ✧ ── ✧</div>
+      <header class="section-head center">
+        <p class="eyebrow">The Birthday Palace</p>
+        <h2 class="display-title">Make a wish, Rizaabiii...</h2>
+      </header>
+      <div class="cake-stage">
+        <div class="cake" id="cake" aria-label="Realistic lavender birthday cake with eighteen candles on top">
+          <img class="cake-image" id="cakeImage" src="images/cake.svg" alt="A pastel lavender two-tier fairy princess 18th birthday cake for Rizaabiii with eighteen candles on top" />
+          <div class="candles" id="candles"></div>
+        </div>
+      </div>
+      <div class="cake-actions">
+        <button class="btn btn-primary" id="blowBtn">Blow out the candles <span aria-hidden="true">💨</span></button>
+      </div>
+      <p class="mic-note" id="micNote">Microphone access is needed to blow out the candles. We'll only ask when you press the button, and we never record or store your audio.</p>
+      <div class="listening-indicator" id="listening" hidden><span class="pulse-dot"></span> Listening... blow gently toward your device</div>
+      <div class="mic-meter" id="micMeter" hidden><div class="mic-meter-fill" id="micMeterFill"></div><span class="mic-meter-label">blow level</span></div>
+      <p class="wish-message" id="wishMessage" hidden></p>
+      <button class="btn btn-soft" id="relightBtn" hidden>Relight the candles</button>
+      <button class="btn btn-soft back-map">Back to the map</button>
+    </div>
+  </section>
+
+  <!-- 6. GIFTS -->
+  <section class="screen" id="screen-gifts" aria-label="Gift universe">
+    <div class="screen-inner">
+      <header class="section-head center">
+        <p class="eyebrow">The Gift Universe</p>
+        <h2 class="display-title">Gifts made of words</h2>
+        <p class="lead">Six little boxes, each holding something I wanted you to have. Open them whenever you like.</p>
+      </header>
+      <div class="gifts-grid" id="giftsGrid"></div>
+      <button class="btn btn-soft back-map">Back to the map</button>
+    </div>
+  </section>
+
+  <!-- 7. PLANET / GAMES -->
+  <section class="screen" id="screen-planet" aria-label="Playful planet">
+    <div class="screen-inner narrow">
+      <header class="section-head center">
+        <p class="eyebrow">The Playful Planet</p>
+        <h2 class="display-title">A little fun, just for you</h2>
+      </header>
+      <div class="game-tabs" role="tablist" aria-label="Games">
+        <button class="game-tab active" data-game="quiz" role="tab" aria-selected="true">Do you know this world?</button>
+        <button class="game-tab" data-game="hearts" role="tab" aria-selected="false">Catch the hearts</button>
+        <button class="game-tab" data-game="boxes" role="tab" aria-selected="false">Three mystery boxes</button>
+      </div>
+
+      <div class="game-panel" id="game-quiz">
+        <div id="quizArea"></div>
+      </div>
+
+      <div class="game-panel" id="game-hearts" hidden>
+        <p class="lead center-text">Catch as many hearts as you can in 20 seconds.</p>
+        <div class="hearts-hud"><span>Score: <strong id="heartsScore">0</strong></span><span>Time: <strong id="heartsTime">20</strong>s</span></div>
+        <div class="hearts-arena" id="heartsArena" aria-label="Catch the hearts game area"></div>
+        <div class="game-controls">
+          <button class="btn btn-primary" id="heartsStart">Start round</button>
+          <button class="btn btn-soft" id="heartsPause" disabled>Pause</button>
+        </div>
+        <p class="game-result" id="heartsResult"></p>
+        <p class="hint">Prefer calm? You can skip this game — nothing here is required.</p>
+      </div>
+
+      <div class="game-panel" id="game-boxes" hidden>
+        <p class="lead center-text">Pick a box. One holds a tiny secret. The others hold something sweet anyway.</p>
+        <div class="boxes-row" id="boxesRow"></div>
+        <button class="btn btn-soft" id="boxesReset">Shuffle &amp; play again</button>
+      </div>
+
+      <button class="btn btn-soft back-map">Back to the map</button>
+    </div>
+  </section>
+
+  <!-- 8. WISHES -->
+  <section class="screen" id="screen-wishes" aria-label="Universe of wishes">
+    <div class="screen-inner">
+      <header class="section-head center">
+        <p class="eyebrow">The Universe of Wishes</p>
+        <h2 class="display-title">Eighteen stars. Eighteen wishes. One beautiful new chapter.</h2>
+        <p class="lead">Tap each star to open the wish I wrote for you.</p>
+      </header>
+      <p class="progress-line">Wishes opened: <strong id="wishCount">0</strong> / 18</p>
+      <div class="wish-sky" id="wishSky" aria-label="Eighteen clickable stars"></div>
+      <div class="constellation-message" id="constellationMessage" hidden>
+        <p class="script-note">The stars connect into a constellation...</p>
+        <p id="wishCompletionText"></p>
+        <button class="btn btn-primary" id="unlockBtn">Unlock the final chapter →</button>
+      </div>
+      <button class="btn btn-soft back-map">Back to the map</button>
+    </div>
+  </section>
+
+  <!-- 8b. POLAROID CHAIN -->
+  <section class="screen" id="screen-photos" aria-label="Polaroid photo chain">
+    <div class="screen-inner">
+      <header class="section-head center">
+        <p class="eyebrow" id="photosEyebrow">The Polaroid Chain</p>
+        <h2 class="display-title" id="photosTitle">Little moments, hanging in the stars</h2>
+        <p class="lead" id="photosLead">A chain of our favourite little frames, floating together. Tap any photo to hold it for a moment.</p>
+      </header>
+      <div class="photo-chain-wrap">
+        <div class="photo-chain" id="photoChain" aria-label="Floating polaroid photos"></div>
+      </div>
+      <button class="btn btn-soft back-map">Back to the map</button>
+    </div>
+  </section>
+
+  <!-- 9. TIME CAPSULE -->
+  <section class="screen" id="screen-capsule" aria-label="Time capsule">
+    <div class="screen-inner narrow center-text">
+      <div class="capsule-tree" aria-hidden="true">🌳</div>
+      <header class="section-head center">
+        <p class="eyebrow">The Time Capsule</p>
+        <h2 class="display-title">One last thing, just for you</h2>
+      </header>
+      <p class="lead" id="capsuleIntro"></p>
+      <button class="chest" id="chest" aria-label="Open the time capsule">
+        <span class="chest-lid"></span><span class="chest-body">✦</span>
+      </button>
+      <p class="hint">tap the chest</p>
+      <button class="btn btn-primary" id="capsuleOpenBtn">Open my final surprise</button>
+      <button class="btn btn-soft back-map">Back to the map</button>
+    </div>
+  </section>
+
+  <!-- 10. GRAND FINALE -->
+  <section class="screen" id="screen-finale" aria-label="Grand finale">
+    <div class="screen-inner narrow center-text">
+      <div class="finale-stage" id="finaleStage">
+        <p class="eyebrow" id="finaleEyebrow">A little world, coming alive...</p>
+        <h2 class="display-title" id="finaleTitle">Happy 18th Birthday, Rizaabiii</h2>
+        <p class="cinematic-line" id="cinematicLine"></p>
+        <div class="cinematic-scene" id="cinematicScene" aria-hidden="true">
+          <div class="mini-castle">🏰</div>
+          <div class="mini-number">18</div>
+          <div class="mini-butterflies">🦋 ✦ 🦋</div>
+        </div>
+        <button class="btn btn-primary" id="finaleStart">Begin the finale ✨</button>
+      </div>
+
+      <div class="finale-reveal" id="finaleReveal" hidden>
+        <div class="floating-envelope" id="floatingEnvelope">✉</div>
+        <p class="script-note">And now, something from my heart...</p>
+        <p class="romantic-text" id="romanticText"></p>
+        <button class="btn btn-soft" id="toLetterBtn">Read my letter →</button>
+      </div>
+
+      <div class="finale-letter" id="finaleLetter" hidden>
+        <div class="letter-card">
+          <h2 class="script-heading" id="letterHeading">To my dearest Rizaabiii,</h2>
+          <div id="letterBody"></div>
+          <p class="signature" id="letterSignature">With all my love</p>
+        </div>
+        <button class="btn btn-primary" id="toFinalBtn">Finish</button>
+      </div>
+
+      <div class="final-end" id="finalEnd" hidden>
+        <h2 class="display-title" id="finalHeading">Happy 18th Birthday, Rizaabiii.</h2>
+        <p class="lead" id="finalMessage">Your story is yours to write. Make this chapter unforgettable.</p>
+        <button class="btn btn-primary" id="revisitBtn">Visit my world again</button>
+      </div>
+    </div>
+  </section>
+
+  <audio id="songAudio" preload="none" loop></audio>
+
+  <!-- Polaroid lightbox -->
+  <div class="lightbox" id="photoLightbox" hidden>
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
+    <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+    <figure><img id="lightboxImg" alt="" /><figcaption id="lightboxCaption"></figcaption></figure>
+    <button class="lightbox-nav next" id="lightboxNext" aria-label="Next photo">›</button>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

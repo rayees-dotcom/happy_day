@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b2a60"/><stop offset="0.55" stop-color="#8a6bab"/><stop offset="1" stop-color="#e9c9de"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#sky)"/>
+  <circle cx="250" cy="220" r="60" fill="#fff4fb" opacity=".9"/>
+  <path d="M0 620 Q200 560 400 620 T800 610 L800 1000 L0 1000 Z" fill="#5a447e" opacity=".7"/>
+  <path d="M0 700 Q200 640 400 700 T800 690 L800 1000 L0 1000 Z" fill="#3b2a60" opacity=".85"/>
+  <path d="M0 790 Q200 740 400 790 T800 780 L800 1000 L0 1000 Z" fill="#2a1e48"/>
+  <g fill="#fff8ff" opacity=".7">
+    <circle cx="120" cy="150" r="3"/><circle cx="380" cy="110" r="2"/><circle cx="620" cy="180" r="3"/><circle cx="700" cy="330" r="2"/>
+  </g>
+  <path d="M470 300 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 Z" fill="#fff8ff"/>
+  <text x="400" y="930" text-anchor="middle" font-family="Georgia" font-size="40" fill="#f5e8fb" opacity=".85">still water, soft heart</text>
+</svg>

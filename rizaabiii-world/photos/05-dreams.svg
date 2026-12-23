@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1633"/><stop offset="0.6" stop-color="#4a346e"/><stop offset="1" stop-color="#a882c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#sky)"/>
+  <g fill="#fff8ff" opacity=".9">
+    <circle cx="140" cy="120" r="3"/><circle cx="300" cy="220" r="2"/><circle cx="470" cy="90" r="3"/><circle cx="640" cy="200" r="2"/><circle cx="720" cy="420" r="3"/><circle cx="80" cy="360" r="2"/>
+  </g>
+  <g stroke="#e5c98b" stroke-width="2" fill="none" opacity=".8">
+    <path d="M180 300 L300 230 L420 330 L560 250 L680 350"/>
+    <path d="M180 300 L420 330 L680 350"/>
+  </g>
+  <g fill="#fff4fb">
+    <circle cx="180" cy="300" r="7"/><circle cx="300" cy="230" r="9"/><circle cx="420" cy="330" r="8"/><circle cx="560" cy="250" r="10"/><circle cx="680" cy="350" r="7"/>
+  </g>
+  <path d="M0 700 Q200 640 400 700 T800 690 L800 1000 L0 1000 Z" fill="#2e214f"/>
+  <path d="M230 700 L260 560 L300 620 L340 520 L380 620 L420 560 L450 700 Z" fill="#3d2b5e"/>
+  <text x="400" y="930" text-anchor="middle" font-family="Georgia" font-size="38" fill="#f5e8fb" opacity=".85">big dreams, little steps</text>
+</svg>

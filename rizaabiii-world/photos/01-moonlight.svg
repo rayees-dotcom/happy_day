@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#241a3d"/><stop offset="0.5" stop-color="#4a346e"/><stop offset="1" stop-color="#8f6fae"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#fff8ff" stop-opacity=".9"/><stop offset="1" stop-color="#fff8ff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#sky)"/>
+  <circle cx="600" cy="200" r="120" fill="url(#glow)"/>
+  <circle cx="600" cy="200" r="56" fill="#fff4fb"/>
+  <g fill="#fff8ff" opacity=".85">
+    <circle cx="120" cy="140" r="3"/><circle cx="240" cy="90" r="2"/><circle cx="360" cy="180" r="3"/><circle cx="470" cy="110" r="2"/><circle cx="700" cy="330" r="3"/><circle cx="90" cy="360" r="2"/><circle cx="300" cy="300" r="2"/><circle cx="540" cy="420" r="2"/>
+  </g>
+  <path d="M0 720 L180 520 L320 680 L470 470 L640 700 L800 560 L800 1000 L0 1000 Z" fill="#2c2049"/>
+  <path d="M0 820 L220 650 L400 800 L580 620 L800 810 L800 1000 L0 1000 Z" fill="#1c1633"/>
+  <text x="400" y="930" text-anchor="middle" font-family="Georgia" font-size="42" fill="#e9ddfb" opacity=".85">under the same sky</text>
+</svg>
