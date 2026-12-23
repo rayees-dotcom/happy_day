@@ -3,5 +3,6 @@
 window.supabaseConfig = {
   url: "https://gjnadnykqtmwhvddfngy.supabase.co",
   apiKey: "sb_publishable_hTHpjRujV9NZzquWM2CP8Q_SCO_A89D",
-  bucket: "IMAGES"
+  bucket: "IMAGES",
+  videoBucket: "VIDEOS"
 };

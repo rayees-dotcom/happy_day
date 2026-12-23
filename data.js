@@ -238,7 +238,7 @@ window.birthdayWorld = {
   photos: {
     eyebrow: "The Polaroid Chain",
     title: "Little moments, hanging in the stars",
-    lead: "A chain of our favourite little frames, floating together. Tap any photo to hold it for a moment.",
+    lead: "A chain of our favourite little frames and moving moments, floating together. Tap any one to hold it for a moment.",
     captions: {
       "564a63001a934283b7425a90b38a5194.jpg": "A moment I want to keep",
       "969eeca8d09e4e028dd036cb3b190ba8.jpg": "You, in a little frame",

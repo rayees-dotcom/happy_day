@@ -12,19 +12,26 @@ const types = {
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".jpg": "image/jpeg",
-  ".mp3": "audio/mpeg"
+  ".mp3": "audio/mpeg",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".mov": "video/quicktime",
+  ".m4v": "video/x-m4v",
+  ".ogg": "video/ogg"
 };
 
 http.createServer((req, res) => {
   let urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
   if (urlPath === "/") urlPath = "/index.html";
 
-  if (urlPath === "/api/photos") {
-    const dir = path.join(root, "photos");
+  if (urlPath === "/api/photos" || urlPath === "/api/videos") {
+    const isVideo = urlPath === "/api/videos";
+    const dir = path.join(root, isVideo ? "videos" : "photos");
+    const re = isVideo ? /\.(mp4|webm|mov|m4v|ogg)$/i : /\.(png|jpe?g|webp|gif|svg|avif)$/i;
     fs.readdir(dir, (err, files) => {
-      const images = (err ? [] : files).filter((f) => /\.(png|jpe?g|webp|gif|svg|avif)$/i.test(f)).sort();
+      const items = (err ? [] : files).filter((f) => re.test(f)).sort();
       res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
-      res.end(JSON.stringify(images));
+      res.end(JSON.stringify(items));
     });
     return;
   }

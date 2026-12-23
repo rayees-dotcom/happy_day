@@ -547,11 +547,13 @@
 
   /* ---------------- Polaroid chain ---------------- */
   let photoItems = [], photoIndex = 0;
-  async function bucketList() {
+  const IMG_RE = /\.(png|jpe?g|webp|gif|avif)$/i;
+  const VID_RE = /\.(mp4|webm|mov|m4v|ogg)$/i;
+  async function bucketList(bucket) {
     const cfg = window.supabaseConfig;
-    if (!cfg || !cfg.url || !cfg.apiKey || !cfg.bucket) return [];
+    if (!cfg || !cfg.url || !cfg.apiKey || !bucket) return [];
     try {
-      const res = await fetch(`${cfg.url}/storage/v1/object/list/${encodeURIComponent(cfg.bucket)}`, {
+      const res = await fetch(`${cfg.url}/storage/v1/object/list/${encodeURIComponent(bucket)}`, {
         method: "POST",
         headers: { apikey: cfg.apiKey, "Content-Type": "application/json" },
         body: JSON.stringify({ prefix: "", limit: 500, sortBy: { column: "name", order: "asc" } })
@@ -559,45 +561,51 @@
       return res.ok ? await res.json() : [];
     } catch (e) { return []; }
   }
-  function publicUrl(name) {
+  function publicUrl(bucket, name) {
     const cfg = window.supabaseConfig;
-    return `${cfg.url}/storage/v1/object/public/${encodeURIComponent(cfg.bucket)}/${encodeURIComponent(name)}`;
+    return `${cfg.url}/storage/v1/object/public/${encodeURIComponent(bucket)}/${encodeURIComponent(name)}`;
   }
   async function loadCakeImage() {
     if (!W.cake || !W.cake.imageFile) return;
-    const files = await bucketList();
+    const files = await bucketList(window.supabaseConfig && window.supabaseConfig.bucket);
     const match = files.find(f => f.name.toLowerCase() === W.cake.imageFile.toLowerCase());
     if (!match) return;
-    $("#cakeImage").src = publicUrl(match.name);
+    $("#cakeImage").src = publicUrl(window.supabaseConfig.bucket, match.name);
     if (W.cake.candles) { candleLayout = W.cake.candles; buildCandles(); }
+  }
+  async function fetchJson(url) {
+    try { const r = await fetch(url); return r.ok ? await r.json() : []; } catch (e) { return []; }
   }
   async function loadPhotos() {
     const cfg = window.supabaseConfig;
+    const captions = (W.photos && W.photos.captions) || {};
+    const items = [];
     if (cfg && cfg.url && cfg.bucket) {
-      const files = await bucketList();
       const cakeName = (W.cake && W.cake.imageFile || "").toLowerCase();
-      const images = files.filter(f => /\.(png|jpe?g|webp|gif|avif)$/i.test(f.name) && f.name.toLowerCase() !== cakeName);
-      if (images.length) return images.map(f => ({
-        name: f.name,
-        url: publicUrl(f.name),
-        caption: (W.photos.captions && W.photos.captions[f.name]) || ""
-      }));
+      const files = await bucketList(cfg.bucket);
+      files.filter(f => IMG_RE.test(f.name) && f.name.toLowerCase() !== cakeName).forEach(f => {
+        items.push({ type: "photo", name: f.name, url: publicUrl(cfg.bucket, f.name), caption: captions[f.name] || "" });
+      });
     }
-    try {
-      const res = await fetch("supabase/photos.json");
-      if (res.ok) {
-        const items = await res.json();
-        if (items.length) return items;
-      }
-    } catch (e) {}
-    try {
-      const res = await fetch("/api/photos");
-      if (res.ok) {
-        const files = await res.json();
-        if (files.length) return files.map(f => ({ url: "/photos/" + encodeURIComponent(f), caption: (W.photos.captions && W.photos.captions[f]) || "" }));
-      }
-    } catch (e) {}
-    return [];
+    if (cfg && cfg.url && cfg.videoBucket) {
+      const files = await bucketList(cfg.videoBucket);
+      files.filter(f => VID_RE.test(f.name)).forEach(f => {
+        items.push({ type: "video", name: f.name, url: publicUrl(cfg.videoBucket, f.name), caption: captions[f.name] || "A little moment in motion" });
+      });
+    }
+    if (!items.some(i => i.type === "photo")) {
+      const seeded = await fetchJson("supabase/photos.json");
+      seeded.filter(p => p && p.url).forEach(p => items.unshift({ type: "photo", url: p.url, caption: p.caption || "" }));
+      const local = await fetchJson("/api/photos");
+      local.filter(n => IMG_RE.test(n)).forEach(n => items.push({ type: "photo", url: "/photos/" + encodeURIComponent(n), caption: captions[n] || "" }));
+    }
+    if (!items.some(i => i.type === "video")) {
+      const seeded = await fetchJson("supabase/videos.json");
+      seeded.filter(p => p && p.url).forEach(p => items.push({ type: "video", url: p.url, caption: p.caption || "A little moment in motion" }));
+      const local = await fetchJson("/api/videos");
+      local.filter(n => VID_RE.test(n)).forEach(n => items.push({ type: "video", url: "/videos/" + encodeURIComponent(n), caption: captions[n] || "A little moment in motion" }));
+    }
+    return items;
   }
   function initPhotos() {
     $("#photosEyebrow").textContent = W.photos.eyebrow;
@@ -607,7 +615,7 @@
       photoItems = items;
       const chain = $("#photoChain");
       if (!items.length) {
-        chain.innerHTML = '<p class="lead center-text">Your photos will appear here once you add them.</p>';
+        chain.innerHTML = '<p class="lead center-text">Your photos and videos will appear here once you add them.</p>';
         return;
       }
       chain.innerHTML = "";
@@ -617,8 +625,11 @@
         fig.style.setProperty("--rot", ((i % 2 ? 1 : -1) * (2 + (i % 3))).toFixed(1) + "deg");
         fig.style.setProperty("--up", ((i % 2 ? 1 : -1) * (18 + (i % 3) * 12)).toFixed(0) + "px");
         fig.style.setProperty("--fd", (5 + (i % 4)).toFixed(1) + "s");
-        fig.setAttribute("aria-label", "View photo: " + (p.caption || ("Photo " + (i + 1))));
-        fig.innerHTML = `<img src="${esc(p.url)}" alt="${esc(p.caption || "A little moment")}" loading="lazy" /><figcaption>${esc(p.caption || "a little moment")}</figcaption>`;
+        fig.setAttribute("aria-label", "View " + p.type + ": " + (p.caption || ("Memory " + (i + 1))));
+        const media = p.type === "video"
+          ? `<video src="${esc(p.url)}" muted playsinline preload="metadata"></video><span class="play-badge" aria-hidden="true">▶</span>`
+          : `<img src="${esc(p.url)}" alt="${esc(p.caption || "A little moment")}" loading="lazy" />`;
+        fig.innerHTML = `<span class="media-wrap">${media}</span><figcaption>${esc(p.caption || "a little moment")}</figcaption>`;
         fig.addEventListener("click", () => openPhoto(i));
         chain.appendChild(fig);
       });
@@ -626,14 +637,27 @@
   }
   function openPhoto(i) {
     if (!photoItems.length) return;
+    pauseLightboxVideo();
     photoIndex = (i + photoItems.length) % photoItems.length;
-    $("#lightboxImg").src = photoItems[photoIndex].url;
-    $("#lightboxImg").alt = photoItems[photoIndex].caption || "A little moment";
-    $("#lightboxCaption").textContent = photoItems[photoIndex].caption || "a little moment";
+    const item = photoItems[photoIndex];
+    const img = $("#lightboxImg"), vid = $("#lightboxVideo");
+    if (item.type === "video") {
+      img.hidden = true; vid.hidden = false;
+      vid.src = item.url; vid.currentTime = 0;
+      const play = vid.play(); if (play && play.catch) play.catch(() => {});
+    } else {
+      vid.hidden = true; img.hidden = false;
+      img.src = item.url; img.alt = item.caption || "A little moment";
+    }
+    $("#lightboxCaption").textContent = item.caption || "a little moment";
     $("#photoLightbox").hidden = false;
     sfx("open");
   }
-  function closePhoto() { $("#photoLightbox").hidden = true; }
+  function pauseLightboxVideo() {
+    const vid = $("#lightboxVideo");
+    vid.pause(); vid.removeAttribute("src"); vid.load();
+  }
+  function closePhoto() { pauseLightboxVideo(); $("#photoLightbox").hidden = true; }
   $("#lightboxClose").addEventListener("click", closePhoto);
   $("#lightboxPrev").addEventListener("click", () => openPhoto(photoIndex - 1));
   $("#lightboxNext").addEventListener("click", () => openPhoto(photoIndex + 1));
