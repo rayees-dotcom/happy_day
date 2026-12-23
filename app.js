@@ -613,7 +613,18 @@
       const local = await fetchJson("/api/videos");
       local.filter(n => VID_RE.test(n)).forEach(n => items.push({ type: "video", url: "/videos/" + encodeURIComponent(n), caption: captions[n] || "A little moment in motion" }));
     }
-    return items;
+    const photos = items.filter(i => i.type === "photo");
+    const videos = items.filter(i => i.type === "video");
+    if (!videos.length) return photos;
+    const out = [];
+    const gap = (photos.length + 1) / (videos.length + 1);
+    let p = 0, v = 0;
+    while (p < photos.length || v < videos.length) {
+      const nextVideoAt = Math.round(gap * (v + 1));
+      while (p < photos.length && p < nextVideoAt) out.push(photos[p++]);
+      if (v < videos.length) out.push(videos[v++]);
+    }
+    return out;
   }
   function initPhotos() {
     $("#photosEyebrow").textContent = W.photos.eyebrow;
