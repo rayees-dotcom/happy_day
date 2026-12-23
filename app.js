@@ -646,9 +646,13 @@
         fig.style.setProperty("--fd", (5 + (i % 4)).toFixed(1) + "s");
         fig.setAttribute("aria-label", "View " + p.type + ": " + (p.caption || ("Memory " + (i + 1))));
         const media = p.type === "video"
-          ? `<video src="${esc(p.url)}#t=0.1" muted playsinline preload="metadata"></video><span class="play-badge" aria-hidden="true">▶</span>`
+          ? `<video src="${esc(p.url)}#t=0.1" muted playsinline preload="auto"></video><span class="play-badge" aria-hidden="true">▶</span>`
           : `<img src="${esc(p.url)}" alt="${esc(p.caption || "A little moment")}" loading="lazy" />`;
         fig.innerHTML = `<span class="media-wrap">${media}</span><figcaption>${esc(p.caption || "a little moment")}</figcaption>`;
+        if (p.type === "video") {
+          const vid = $("video", fig);
+          vid.addEventListener("loadedmetadata", () => { try { vid.currentTime = 0.1; } catch (e) {} });
+        }
         fig.addEventListener("click", () => openPhoto(i));
         chain.appendChild(fig);
       });
