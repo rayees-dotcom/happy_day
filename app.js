@@ -598,20 +598,26 @@
     if (cfg && cfg.url && cfg.videoBucket) {
       const files = await bucketList(cfg.videoBucket);
       files.filter(f => VID_RE.test(f.base)).forEach(f => {
-        items.push({ type: "video", name: f.base, url: publicUrl(cfg.videoBucket, f.name), caption: captions[f.base] || "A little moment in motion" });
+        items.push({ type: "video", name: f.base, url: publicUrl(cfg.videoBucket, f.name), caption: captions[f.base] || "a glimpse of her" });
       });
     }
+    const captionFromUrl = (url) => {
+      try {
+        const name = decodeURIComponent(url.split("?")[0].split("/").pop());
+        return captions[name] || "";
+      } catch (e) { return ""; }
+    };
     if (!items.some(i => i.type === "photo")) {
       const seeded = await fetchJson("supabase/photos.json");
-      seeded.filter(p => p && p.url).forEach(p => items.unshift({ type: "photo", url: p.url, caption: p.caption || "" }));
+      seeded.filter(p => p && p.url).forEach(p => items.unshift({ type: "photo", url: p.url, caption: captionFromUrl(p.url) || p.caption || "" }));
       const local = await fetchJson("/api/photos");
       local.filter(n => IMG_RE.test(n)).forEach(n => items.push({ type: "photo", url: "/photos/" + encodeURIComponent(n), caption: captions[n] || "" }));
     }
     if (!items.some(i => i.type === "video")) {
       const seeded = await fetchJson("supabase/videos.json");
-      seeded.filter(p => p && p.url).forEach(p => items.push({ type: "video", url: p.url, caption: p.caption || "A little moment in motion" }));
+      seeded.filter(p => p && p.url).forEach(p => items.push({ type: "video", url: p.url, caption: captionFromUrl(p.url) || p.caption || "a glimpse of her" }));
       const local = await fetchJson("/api/videos");
-      local.filter(n => VID_RE.test(n)).forEach(n => items.push({ type: "video", url: "/videos/" + encodeURIComponent(n), caption: captions[n] || "A little moment in motion" }));
+      local.filter(n => VID_RE.test(n)).forEach(n => items.push({ type: "video", url: "/videos/" + encodeURIComponent(n), caption: captions[n] || "a glimpse of her" }));
     }
     const photos = items.filter(i => i.type === "photo");
     const videos = items.filter(i => i.type === "video");
@@ -647,8 +653,8 @@
         fig.setAttribute("aria-label", "View " + p.type + ": " + (p.caption || ("Memory " + (i + 1))));
         const media = p.type === "video"
           ? `<video src="${esc(p.url)}#t=0.1" muted playsinline preload="auto"></video><span class="play-badge" aria-hidden="true">▶</span>`
-          : `<img src="${esc(p.url)}" alt="${esc(p.caption || "A little moment")}" loading="lazy" />`;
-        fig.innerHTML = `<span class="media-wrap">${media}</span><figcaption>${esc(p.caption || "a little moment")}</figcaption>`;
+          : `<img src="${esc(p.url)}" alt="${esc(p.caption || "beautifully her")}" loading="lazy" />`;
+        fig.innerHTML = `<span class="media-wrap">${media}</span><figcaption>${esc(p.caption || "beautifully her")}</figcaption>`;
         if (p.type === "video") {
           const vid = $("video", fig);
           vid.addEventListener("loadedmetadata", () => { try { vid.currentTime = 0.1; } catch (e) {} });
@@ -670,9 +676,9 @@
       const play = vid.play(); if (play && play.catch) play.catch(() => {});
     } else {
       vid.hidden = true; img.hidden = false;
-      img.src = item.url; img.alt = item.caption || "A little moment";
+      img.src = item.url; img.alt = item.caption || "beautifully her";
     }
-    $("#lightboxCaption").textContent = item.caption || "a little moment";
+    $("#lightboxCaption").textContent = item.caption || "beautifully her";
     $("#photoLightbox").hidden = false;
     sfx("open");
   }
