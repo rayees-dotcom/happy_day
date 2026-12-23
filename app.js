@@ -549,26 +549,34 @@
   let photoItems = [], photoIndex = 0;
   const IMG_RE = /\.(png|jpe?g|webp|gif|avif)$/i;
   const VID_RE = /\.(mp4|webm|mov|m4v|ogg)$/i;
-  async function bucketList(bucket) {
+  async function bucketList(bucket, prefix = "") {
     const cfg = window.supabaseConfig;
     if (!cfg || !cfg.url || !cfg.apiKey || !bucket) return [];
     try {
       const res = await fetch(`${cfg.url}/storage/v1/object/list/${encodeURIComponent(bucket)}`, {
         method: "POST",
         headers: { apikey: cfg.apiKey, "Content-Type": "application/json" },
-        body: JSON.stringify({ prefix: "", limit: 500, sortBy: { column: "name", order: "asc" } })
+        body: JSON.stringify({ prefix, limit: 500, sortBy: { column: "name", order: "asc" } })
       });
-      return res.ok ? await res.json() : [];
+      if (!res.ok) return [];
+      const entries = await res.json();
+      let files = [];
+      for (const e of entries) {
+        if (e.name === ".emptyFolderPlaceholder") continue;
+        if (e.metadata === null) { files = files.concat(await bucketList(bucket, prefix + e.name + "/")); continue; }
+        files.push({ name: prefix + e.name, base: e.name });
+      }
+      return files;
     } catch (e) { return []; }
   }
   function publicUrl(bucket, name) {
     const cfg = window.supabaseConfig;
-    return `${cfg.url}/storage/v1/object/public/${encodeURIComponent(bucket)}/${encodeURIComponent(name)}`;
+    return `${cfg.url}/storage/v1/object/public/${encodeURIComponent(bucket)}/${name.split("/").map(encodeURIComponent).join("/")}`;
   }
   async function loadCakeImage() {
     if (!W.cake || !W.cake.imageFile) return;
     const files = await bucketList(window.supabaseConfig && window.supabaseConfig.bucket);
-    const match = files.find(f => f.name.toLowerCase() === W.cake.imageFile.toLowerCase());
+    const match = files.find(f => f.base.toLowerCase() === W.cake.imageFile.toLowerCase());
     if (!match) return;
     $("#cakeImage").src = publicUrl(window.supabaseConfig.bucket, match.name);
     if (W.cake.candles) { candleLayout = W.cake.candles; buildCandles(); }
@@ -583,14 +591,14 @@
     if (cfg && cfg.url && cfg.bucket) {
       const cakeName = (W.cake && W.cake.imageFile || "").toLowerCase();
       const files = await bucketList(cfg.bucket);
-      files.filter(f => IMG_RE.test(f.name) && f.name.toLowerCase() !== cakeName).forEach(f => {
-        items.push({ type: "photo", name: f.name, url: publicUrl(cfg.bucket, f.name), caption: captions[f.name] || "" });
+      files.filter(f => IMG_RE.test(f.base) && f.base.toLowerCase() !== cakeName).forEach(f => {
+        items.push({ type: "photo", name: f.base, url: publicUrl(cfg.bucket, f.name), caption: captions[f.base] || "" });
       });
     }
     if (cfg && cfg.url && cfg.videoBucket) {
       const files = await bucketList(cfg.videoBucket);
-      files.filter(f => VID_RE.test(f.name)).forEach(f => {
-        items.push({ type: "video", name: f.name, url: publicUrl(cfg.videoBucket, f.name), caption: captions[f.name] || "A little moment in motion" });
+      files.filter(f => VID_RE.test(f.base)).forEach(f => {
+        items.push({ type: "video", name: f.base, url: publicUrl(cfg.videoBucket, f.name), caption: captions[f.base] || "A little moment in motion" });
       });
     }
     if (!items.some(i => i.type === "photo")) {
@@ -627,7 +635,7 @@
         fig.style.setProperty("--fd", (5 + (i % 4)).toFixed(1) + "s");
         fig.setAttribute("aria-label", "View " + p.type + ": " + (p.caption || ("Memory " + (i + 1))));
         const media = p.type === "video"
-          ? `<video src="${esc(p.url)}" muted playsinline preload="metadata"></video><span class="play-badge" aria-hidden="true">▶</span>`
+          ? `<video src="${esc(p.url)}#t=0.1" muted playsinline preload="metadata"></video><span class="play-badge" aria-hidden="true">▶</span>`
           : `<img src="${esc(p.url)}" alt="${esc(p.caption || "A little moment")}" loading="lazy" />`;
         fig.innerHTML = `<span class="media-wrap">${media}</span><figcaption>${esc(p.caption || "a little moment")}</figcaption>`;
         fig.addEventListener("click", () => openPhoto(i));
