@@ -272,7 +272,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 .polaroid::before{content:"";position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:2px;height:16px;background:rgba(229,201,139,.7)}
 .polaroid::after{content:"✦";position:absolute;top:-22px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:.8rem}
 .polaroid img{display:block;width:100%;height:210px;object-fit:cover;border-radius:2px;background:#e9ddfb}
-.polaroid figcaption{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:var(--script);font-size:1.15rem;color:var(--aubergine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
+.polaroid{padding-bottom:54px}
+.polaroid figcaption{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-family:var(--script);font-size:1.02rem;line-height:1.15;color:var(--aubergine);padding:0 10px}
 .polaroid .media-wrap{position:relative;width:100%;height:210px;background:#e9ddfb;border-radius:2px;overflow:hidden}
 .polaroid .media-wrap img,.polaroid .media-wrap video{display:block;width:100%;height:100%;object-fit:cover}
 .polaroid .media-wrap video{background:linear-gradient(160deg,#e9ddfb,#c7a9f2)}
