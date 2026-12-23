@@ -240,20 +240,20 @@ window.birthdayWorld = {
     title: "Little moments, hanging in the stars",
     lead: "A chain of our favourite little frames and moving moments, floating together. Tap any one to hold it for a moment.",
     captions: {
-      "WhatsApp Image 2026-12-15 at 8.26.11 PM.jpeg": "the way her eyes light up",
-      "WhatsApp Image 2026-12-16 at 11.54.07 AM (1).jpeg": "that smile of hers",
-      "WhatsApp Image 2026-12-16 at 11.54.07 AM (2).jpeg": "her cheeks, all soft and warm",
+      "WhatsApp Image 2026-12-15 at 8.26.11 PM.jpeg": "the way those eyes light up",
+      "WhatsApp Image 2026-12-16 at 11.54.07 AM (1).jpeg": "that smile",
+      "WhatsApp Image 2026-12-16 at 11.54.07 AM (2).jpeg": "cheeks, all soft and warm",
       "WhatsApp Image 2026-12-16 at 11.54.07 AM (3).jpeg": "the look that steals my heart",
-      "WhatsApp Image 2026-12-16 at 11.54.07 AM (4).jpeg": "her quiet, lovely gaze",
+      "WhatsApp Image 2026-12-16 at 11.54.07 AM (4).jpeg": "a quiet, lovely gaze",
       "WhatsApp Image 2026-12-16 at 11.54.07 AM (5).jpeg": "that laugh I could listen to forever",
-      "WhatsApp Image 2026-12-16 at 11.54.07 AM (6).jpeg": "her eyes, full of stories",
-      "WhatsApp Image 2026-12-16 at 11.54.07 AM (7).jpeg": "the softness in her smile",
-      "WhatsApp Image 2026-12-16 at 11.54.07 AM (8).jpeg": "her little expressions",
+      "WhatsApp Image 2026-12-16 at 11.54.07 AM (6).jpeg": "eyes, full of stories",
+      "WhatsApp Image 2026-12-16 at 11.54.07 AM (7).jpeg": "the softness in that smile",
+      "WhatsApp Image 2026-12-16 at 11.54.07 AM (8).jpeg": "those little expressions",
       "WhatsApp Image 2026-12-16 at 11.54.07 AM (9).jpeg": "the way she looks at the world",
-      "WhatsApp Image 2026-12-16 at 11.54.07 AM.jpeg": "simply, beautifully her",
-      "WhatsApp Video 2026-12-21 at 5.39 AM.mp4": "her smile, in motion",
-      "WhatsApp Video 2026-12-21 at 5.58.39 AM.mp4": "the sparkle in her eyes",
-      "WhatsApp Video 2026-12-21 at 5.58.44.mp4": "her laugh, on repeat"
+      "WhatsApp Image 2026-12-16 at 11.54.07 AM.jpeg": "simply, beautiful",
+      "WhatsApp Video 2026-12-21 at 5.39 AM.mp4": "that smile, in motion",
+      "WhatsApp Video 2026-12-21 at 5.58.39 AM.mp4": "the sparkle in those eyes",
+      "WhatsApp Video 2026-12-21 at 5.58.44.mp4": "that laugh, on repeat"
     }
   }
 };
